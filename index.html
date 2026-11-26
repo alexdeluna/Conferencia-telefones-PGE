@@ -1,0 +1,1021 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="description" content="Levantamento de aparelhos para descarte patrimonial">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<title>Levantamento de Aparelhos</title>
+
+<style>
+:root {
+  --navy: #0f172a;
+  --blue: #2563eb;
+  --blue-light: #eff6ff;
+  --green: #16a34a;
+  --green-light: #dcfce7;
+  --red: #dc2626;
+  --red-light: #fee2e2;
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --text: #172033;
+  --muted: #64748b;
+  --border: #dbe2ea;
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 17px;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+}
+
+.app {
+  width: 100%;
+  max-width: 760px;
+  margin: auto;
+  min-height: 100vh;
+  padding: 16px;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+}
+
+.header {
+  background: var(--navy);
+  color: white;
+  padding: 22px;
+  border-radius: 22px;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.header p {
+  margin: 8px 0 0;
+  color: #cbd5e1;
+  font-size: 15px;
+}
+
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+}
+
+.section-title {
+  font-size: 22px;
+  font-weight: 800;
+  margin: 22px 0 14px;
+}
+
+.primary {
+  background: var(--blue);
+  color: white;
+}
+
+.success {
+  background: var(--green);
+  color: white;
+}
+
+.danger {
+  background: var(--red);
+  color: white;
+}
+
+.secondary {
+  background: white;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn {
+  min-height: 58px;
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 16px;
+  font-weight: 750;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.btn-small {
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  width: auto;
+  margin: 0;
+  font-size: 15px;
+}
+
+input {
+  width: 100%;
+  height: 58px;
+  padding: 14px 16px;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  background: white;
+  color: var(--text);
+  outline: none;
+  font-size: 17px;
+}
+
+input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, .12);
+}
+
+.field {
+  margin-bottom: 18px;
+}
+
+.field label {
+  display: block;
+  font-weight: 750;
+  margin-bottom: 8px;
+  font-size: 17px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 17px;
+  margin-bottom: 14px;
+}
+
+.survey-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.survey-name {
+  font-size: 20px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.survey-info {
+  color: var(--muted);
+  font-size: 15px;
+  margin-top: 6px;
+}
+
+.status {
+  display: inline-block;
+  border-radius: 50px;
+  padding: 7px 12px;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.status.open {
+  background: var(--green-light);
+  color: #166534;
+}
+
+.status.done {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.card-actions button {
+  flex: 1;
+  min-width: 90px;
+}
+
+.empty {
+  text-align: center;
+  padding: 35px 18px;
+  color: var(--muted);
+  background: white;
+  border-radius: var(--radius);
+  border: 1px dashed #cbd5e1;
+}
+
+.empty-icon {
+  font-size: 44px;
+  margin-bottom: 10px;
+}
+
+.top-actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.top-actions button {
+  flex: 1;
+}
+
+.survey-header {
+  background: var(--blue-light);
+  border: 1px solid #bfdbfe;
+  padding: 18px;
+  border-radius: var(--radius);
+  margin-bottom: 18px;
+}
+
+.survey-header h2 {
+  margin: 0;
+  font-size: 23px;
+  overflow-wrap: anywhere;
+}
+
+.survey-header p {
+  margin: 8px 0 0;
+  color: #1e40af;
+}
+
+.counter {
+  background: var(--navy);
+  color: white;
+  border-radius: 14px;
+  padding: 14px 18px;
+  font-weight: 800;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.record {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.record-title {
+  font-size: 19px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.record-detail {
+  color: var(--muted);
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+}
+
+.serial {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 10px;
+  border-radius: 10px;
+  margin-top: 10px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.record-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.record-actions button {
+  flex: 1;
+}
+
+.search {
+  margin-bottom: 16px;
+}
+
+.notice {
+  padding: 13px;
+  border-radius: 12px;
+  margin-bottom: 14px;
+  font-size: 15px;
+}
+
+.notice.warning {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.notice.info {
+  background: var(--blue-light);
+  color: #1e40af;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#toast {
+  position: fixed;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  left: 16px;
+  right: 16px;
+  max-width: 700px;
+  margin: auto;
+  background: var(--navy);
+  color: white;
+  padding: 16px;
+  border-radius: 14px;
+  box-shadow: 0 6px 25px rgba(0,0,0,.2);
+  text-align: center;
+  z-index: 1000;
+  display: none;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15,23,42,.65);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 999;
+  padding: 12px;
+}
+
+.modal {
+  width: 100%;
+  max-width: 600px;
+  background: white;
+  border-radius: 22px;
+  padding: 22px;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.modal h2 {
+  margin: 0 0 20px;
+  font-size: 24px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.modal-actions button {
+  flex: 1;
+}
+
+@media (min-width: 600px) {
+  .app {
+    padding: 24px;
+  }
+
+  .survey-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .survey-main {
+    flex: 1;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header class="header">
+  <h1>📱 Levantamento de Aparelhos</h1>
+  <p>Controle de equipamentos destinados à avaliação de descarte patrimonial</p>
+</header>
+
+<!-- TELA INICIAL -->
+<section id="homeScreen" class="screen active">
+
+  <button class="btn primary" onclick="newSurvey()">
+    ＋ NOVO LEVANTAMENTO
+  </button>
+
+  <h2 class="section-title">Meus levantamentos</h2>
+
+  <div id="surveyList"></div>
+
+</section>
+
+<!-- TELA DO LEVANTAMENTO -->
+<section id="surveyScreen" class="screen">
+
+  <div class="top-actions">
+    <button class="btn secondary" onclick="goHome()">← VOLTAR</button>
+  </div>
+
+  <div id="surveyHeader" class="survey-header"></div>
+
+  <div id="surveyTools"></div>
+
+  <div id="recordFormContainer"></div>
+
+  <h2 class="section-title">Aparelhos cadastrados</h2>
+
+  <input
+    id="searchInput"
+    class="search"
+    type="search"
+    placeholder="🔎 Pesquisar aparelho..."
+    oninput="renderRecords()"
+  >
+
+  <div id="recordList"></div>
+
+</section>
+
+</div>
+
+<div id="toast"></div>
+
+<!-- MODAL -->
+<div id="modalBackdrop" class="modal-backdrop hidden">
+  <div class="modal">
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "levantamento_aparelhos_v1";
+
+let surveys = loadData();
+let currentSurveyId = null;
+let editingRecordId = null;
+let toastTimer = null;
+
+function loadData() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function saveData() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(surveys));
+}
+
+function uid() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+}
+
+function escapeHTML(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+function toast(message) {
+  const el = document.getElementById("toast");
+  el.textContent = message;
+  el.style.display = "block";
+
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    el.style.display = "none";
+  }, 2600);
+}
+
+function showScreen(screen) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById(screen).classList.add("active");
+}
+
+function goHome() {
+  currentSurveyId = null;
+  editingRecordId = null;
+  renderSurveys();
+  showScreen("homeScreen");
+}
+
+function getCurrentSurvey() {
+  return surveys.find(s => s.id === currentSurveyId);
+}
+
+function formatDate(dateString) {
+  return new Date(dateString).toLocaleDateString("pt-BR");
+}
+
+/* LEVANTAMENTOS */
+
+function newSurvey() {
+  openModal(`
+    <h2>Novo levantamento</h2>
+
+    <div class="field">
+      <label for="surveyName">Nome do levantamento</label>
+      <input id="surveyName" placeholder="Ex.: Setor Administrativo" maxlength="80">
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn secondary" onclick="closeModal()">Cancelar</button>
+      <button class="btn primary" onclick="createSurvey()">CRIAR</button>
+    </div>
+  `);
+
+  setTimeout(() => document.getElementById("surveyName")?.focus(), 100);
+}
+
+function createSurvey() {
+  const name = document.getElementById("surveyName").value.trim();
+
+  if (!name) {
+    toast("Informe o nome do levantamento.");
+    return;
+  }
+
+  const survey = {
+    id: uid(),
+    name,
+    createdAt: new Date().toISOString(),
+    status: "open",
+    records: []
+  };
+
+  surveys.unshift(survey);
+  saveData();
+  closeModal();
+  renderSurveys();
+  openSurvey(survey.id);
+  toast("Levantamento criado.");
+}
+
+function renderSurveys() {
+  const container = document.getElementById("surveyList");
+
+  if (!surveys.length) {
+    container.innerHTML = `
+      <div class="empty">
+        <div class="empty-icon">📋</div>
+        <strong>Nenhum levantamento criado</strong>
+        <p>Toque em “Novo levantamento” para começar.</p>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = surveys.map(s => `
+    <div class="card survey-card">
+      <div class="survey-main">
+        <div class="survey-name">${escapeHTML(s.name)}</div>
+        <div class="survey-info">
+          ${formatDate(s.createdAt)} · ${s.records.length} aparelho(s)
+        </div>
+        <div style="margin-top:10px">
+          <span class="status ${s.status === "open" ? "open" : "done"}">
+            ${s.status === "open" ? "Em andamento" : "Finalizado"}
+          </span>
+        </div>
+      </div>
+
+      <div class="card-actions">
+        <button class="btn btn-small primary" onclick="openSurvey('${s.id}')">
+          ABRIR
+        </button>
+        <button class="btn btn-small secondary" onclick="renameSurvey('${s.id}')">
+          RENOMEAR
+        </button>
+        <button class="btn btn-small secondary" onclick="toggleSurveyStatus('${s.id}')">
+          ${s.status === "open" ? "FINALIZAR" : "REABRIR"}
+        </button>
+        <button class="btn btn-small danger" onclick="deleteSurvey('${s.id}')">
+          EXCLUIR
+        </button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function openSurvey(id) {
+  currentSurveyId = id;
+  editingRecordId = null;
+
+  document.getElementById("searchInput").value = "";
+
+  renderSurveyPage();
+  showScreen("surveyScreen");
+}
+
+function renameSurvey(id) {
+  const survey = surveys.find(s => s.id === id);
+  if (!survey) return;
+
+  openModal(`
+    <h2>Renomear levantamento</h2>
+    <div class="field">
+      <label for="renameInput">Nome</label>
+      <input id="renameInput" value="${escapeHTML(survey.name)}" maxlength="80">
+    </div>
+    <div class="modal-actions">
+      <button class="btn secondary" onclick="closeModal()">Cancelar</button>
+      <button class="btn primary" onclick="confirmRename('${id}')">SALVAR</button>
+    </div>
+  `);
+}
+
+function confirmRename(id) {
+  const survey = surveys.find(s => s.id === id);
+  const name = document.getElementById("renameInput").value.trim();
+
+  if (!name) {
+    toast("O nome não pode ficar vazio.");
+    return;
+  }
+
+  survey.name = name;
+  saveData();
+  closeModal();
+  renderSurveys();
+  toast("Nome atualizado.");
+}
+
+function toggleSurveyStatus(id) {
+  const survey = surveys.find(s => s.id === id);
+  if (!survey) return;
+
+  survey.status = survey.status === "open" ? "done" : "open";
+  saveData();
+  renderSurveys();
+  toast(survey.status === "done" ? "Levantamento finalizado." : "Levantamento reaberto.");
+}
+
+function deleteSurvey(id) {
+  const survey = surveys.find(s => s.id === id);
+  if (!survey) return;
+
+  openModal(`
+    <h2>Excluir levantamento?</h2>
+    <p>O levantamento <strong>${escapeHTML(survey.name)}</strong> e todos os seus aparelhos serão excluídos permanentemente.</p>
+    <div class="modal-actions">
+      <button class="btn secondary" onclick="closeModal()">CANCELAR</button>
+      <button class="btn danger" onclick="confirmDeleteSurvey('${id}')">EXCLUIR</button>
+    </div>
+  `);
+}
+
+function confirmDeleteSurvey(id) {
+  surveys = surveys.filter(s => s.id !== id);
+  saveData();
+  closeModal();
+  renderSurveys();
+  toast("Levantamento excluído.");
+}
+
+/* TELA DO LEVANTAMENTO */
+
+function renderSurveyPage() {
+  const survey = getCurrentSurvey();
+  if (!survey) return goHome();
+
+  document.getElementById("surveyHeader").innerHTML = `
+    <h2>${escapeHTML(survey.name)}</h2>
+    <p>${survey.records.length} aparelho(s) cadastrado(s)</p>
+    <div style="margin-top:10px">
+      <span class="status ${survey.status === "open" ? "open" : "done"}">
+        ${survey.status === "open" ? "Em andamento" : "Finalizado"}
+      </span>
+    </div>
+  `;
+
+  document.getElementById("surveyTools").innerHTML = `
+    <div class="counter">
+      ${survey.records.length} APARELHO(S)
+    </div>
+
+    ${survey.status === "open" ? `
+      <button class="btn success" onclick="startRecordForm()">
+        ＋ CADASTRAR APARELHO
+      </button>
+    ` : `
+      <div class="notice info">
+        Este levantamento está finalizado. Reabra-o para adicionar ou editar aparelhos.
+      </div>
+    `}
+
+    <button class="btn primary" onclick="exportSurvey('${survey.id}')">
+      📊 EXPORTAR PLANILHA
+    </button>
+  `;
+
+  document.getElementById("recordFormContainer").innerHTML = "";
+  renderRecords();
+}
+
+/* CADASTRO DE APARELHOS */
+
+function startRecordForm(recordId = null) {
+  const survey = getCurrentSurvey();
+
+  if (!survey || survey.status !== "open") {
+    toast("Reabra o levantamento para editar.");
+    return;
+  }
+
+  editingRecordId = recordId;
+
+  let record = { brand: "", model: "", serial: "" };
+
+  if (recordId) {
+    record = survey.records.find(r => r.id === recordId);
+  }
+
+  document.getElementById("recordFormContainer").innerHTML = `
+    <div class="card">
+      <h2 style="margin-top:0">
+        ${recordId ? "Editar aparelho" : "Novo aparelho"}
+      </h2>
+
+      <div class="field">
+        <label for="brandInput">Marca</label>
+        <input
+          id="brandInput"
+          value="${escapeHTML(record.brand)}"
+          placeholder="Ex.: Samsung"
+          autocomplete="off"
+        >
+      </div>
+
+      <div class="field">
+        <label for="modelInput">Modelo</label>
+        <input
+          id="modelInput"
+          value="${escapeHTML(record.model)}"
+          placeholder="Ex.: Galaxy A14"
+          autocomplete="off"
+        >
+      </div>
+
+      <div class="field">
+        <label for="serialInput">Número de série</label>
+        <input
+          id="serialInput"
+          value="${escapeHTML(record.serial)}"
+          placeholder="Digite o número de série"
+          autocomplete="off"
+        >
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn secondary" onclick="cancelRecordForm()">CANCELAR</button>
+        <button class="btn success" onclick="saveRecord()">SALVAR</button>
+      </div>
+    </div>
+  `;
+
+  setTimeout(() => {
+    document.getElementById("brandInput")?.focus();
+  }, 100);
+
+  document.getElementById("recordFormContainer").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+function cancelRecordForm() {
+  editingRecordId = null;
+  document.getElementById("recordFormContainer").innerHTML = "";
+}
+
+function saveRecord() {
+  const survey = getCurrentSurvey();
+
+  const brand = document.getElementById("brandInput").value.trim();
+  const model = document.getElementById("modelInput").value.trim();
+  const serial = document.getElementById("serialInput").value.trim();
+
+  if (!brand || !model || !serial) {
+    toast("Preencha marca, modelo e número de série.");
+    return;
+  }
+
+  const normalizedSerial = serial.toLowerCase();
+
+  const duplicate = survey.records.find(r =>
+    r.serial.trim().toLowerCase() === normalizedSerial &&
+    r.id !== editingRecordId
+  );
+
+  if (duplicate) {
+    openModal(`
+      <h2>⚠️ Número de série já cadastrado</h2>
+      <p>Este número de série já existe neste levantamento.</p>
+      <p><strong>${escapeHTML(duplicate.brand)} ${escapeHTML(duplicate.model)}</strong></p>
+      <div class="serial">${escapeHTML(duplicate.serial)}</div>
+      <div class="modal-actions">
+        <button class="btn primary" onclick="closeModal()">ENTENDI</button>
+      </div>
+    `);
+    return;
+  }
+
+  if (editingRecordId) {
+    const record = survey.records.find(r => r.id === editingRecordId);
+
+    record.brand = brand;
+    record.model = model;
+    record.serial = serial;
+    record.updatedAt = new Date().toISOString();
+
+    toast("Aparelho atualizado.");
+  } else {
+    survey.records.unshift({
+      id: uid(),
+      brand,
+      model,
+      serial,
+      createdAt: new Date().toISOString()
+    });
+
+    toast("Aparelho salvo.");
+  }
+
+  saveData();
+  editingRecordId = null;
+
+  renderSurveyPage();
+
+  // Cadastro rápido: formulário abre novamente após salvar
+  if (survey.status === "open") {
+    setTimeout(() => startRecordForm(), 180);
+  }
+}
+
+/* LISTA DE APARELHOS */
+
+function renderRecords() {
+  const survey = getCurrentSurvey();
+  if (!survey) return;
+
+  const query = document.getElementById("searchInput").value
+    .trim()
+    .toLowerCase();
+
+  const records = survey.records.filter(r =>
+    `${r.brand} ${r.model} ${r.serial}`.toLowerCase().includes(query)
+  );
+
+  const container = document.getElementById("recordList");
+
+  if (!records.length) {
+    container.innerHTML = `
+      <div class="empty">
+        <div class="empty-icon">${survey.records.length ? "🔎" : "📱"}</div>
+        <strong>${survey.records.length ? "Nenhum resultado encontrado" : "Nenhum aparelho cadastrado"}</strong>
+        <p>${survey.records.length ? "Tente outra pesquisa." : "Comece adicionando o primeiro aparelho."}</p>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = records.map(r => `
+    <div class="record">
+      <div class="record-title">${escapeHTML(r.brand)} ${escapeHTML(r.model)}</div>
+      <div class="record-detail">Número de série</div>
+      <div class="serial">${escapeHTML(r.serial)}</div>
+
+      ${survey.status === "open" ? `
+        <div class="record-actions">
+          <button class="btn btn-small secondary" onclick="startRecordForm('${r.id}')">
+            EDITAR
+          </button>
+          <button class="btn btn-small danger" onclick="deleteRecord('${r.id}')">
+            EXCLUIR
+          </button>
+        </div>
+      ` : ""}
+    </div>
+  `).join("");
+}
+
+function deleteRecord(id) {
+  const survey = getCurrentSurvey();
+  const record = survey.records.find(r => r.id === id);
+
+  openModal(`
+    <h2>Excluir aparelho?</h2>
+    <p><strong>${escapeHTML(record.brand)} ${escapeHTML(record.model)}</strong></p>
+    <div class="serial">${escapeHTML(record.serial)}</div>
+    <div class="modal-actions">
+      <button class="btn secondary" onclick="closeModal()">CANCELAR</button>
+      <button class="btn danger" onclick="confirmDeleteRecord('${id}')">EXCLUIR</button>
+    </div>
+  `);
+}
+
+function confirmDeleteRecord(id) {
+  const survey = getCurrentSurvey();
+  survey.records = survey.records.filter(r => r.id !== id);
+
+  saveData();
+  closeModal();
+  renderSurveyPage();
+  toast("Aparelho excluído.");
+}
+
+/* EXPORTAÇÃO CSV - EXCEL */
+
+function exportSurvey(id) {
+  const survey = surveys.find(s => s.id === id);
+
+  if (!survey || !survey.records.length) {
+    toast("Este levantamento não possui aparelhos.");
+    return;
+  }
+
+  const rows = [
+    ["Marca", "Modelo", "Número de Série"],
+    ...survey.records.map(r => [r.brand, r.model, r.serial])
+  ];
+
+  const csv = rows.map(row =>
+    row.map(value => {
+      const text = String(value ?? "");
+      return `"${text.replaceAll('"', '""')}"`;
+    }).join(";")
+  ).join("\r\n");
+
+  // BOM UTF-8 para acentos no Excel
+  const blob = new Blob(["\uFEFF" + csv], {
+    type: "text/csv;charset=utf-8;"
+  });
+
+  const safeName = survey.name
+    .replace(/[\\/:*?"<>|]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  const fileName = `Levantamento - ${safeName}.csv`;
+
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = fileName;
+  link.click();
+
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+
+  toast("Planilha exportada.");
+}
+
+/* MODAL */
+
+function openModal(html) {
+  document.getElementById("modalContent").innerHTML = html;
+  document.getElementById("modalBackdrop").classList.remove("hidden");
+}
+
+function closeModal() {
+  document.getElementById("modalBackdrop").classList.add("hidden");
+}
+
+document.getElementById("modalBackdrop").addEventListener("click", e => {
+  if (e.target.id === "modalBackdrop") closeModal();
+});
+
+/* INICIALIZAÇÃO */
+
+renderSurveys();
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js")
+      .catch(err => console.error("Erro no Service Worker:", err));
+  });
+}
+</script>
+</body>
+</html>
