@@ -737,7 +737,7 @@ function renderSurveyPage() {
 
 /* CADASTRO DE APARELHOS */
 
-function startRecordForm(recordId = null) {
+function startRecordForm(recordId = null, preset = null) {
   const survey = getCurrentSurvey();
 
   if (!survey || survey.status !== "open") {
@@ -747,7 +747,7 @@ function startRecordForm(recordId = null) {
 
   editingRecordId = recordId;
 
-  let record = { brand: "", model: "", serial: "" };
+  let record = { brand: preset?.brand || "", model: preset?.model || "", serial: "" };
 
   if (recordId) {
     record = survey.records.find(r => r.id === recordId);
@@ -813,6 +813,7 @@ function cancelRecordForm() {
 
 function saveRecord() {
   const survey = getCurrentSurvey();
+  const wasEditing = Boolean(editingRecordId);
 
   const brand = document.getElementById("brandInput").value.trim();
   const model = document.getElementById("modelInput").value.trim();
@@ -869,10 +870,34 @@ function saveRecord() {
 
   renderSurveyPage();
 
-  // Cadastro rápido: formulário abre novamente após salvar
-  if (survey.status === "open") {
-    setTimeout(() => startRecordForm(), 180);
+  // Ao salvar um novo aparelho, SIM mantém Marca/Modelo; NÃO inicia perfil novo.
+  // Edição de registro existente não exibe esta pergunta.
+  if (!wasEditing && survey.status === "open") {
+    setTimeout(() => askSameProfile(brand, model), 180);
   }
+}
+
+function askSameProfile(brand, model) {
+  openModal(`
+    <h2>Incluir outro aparelho deste mesmo modelo?</h2>
+    <p>O aparelho atual já foi salvo individualmente.</p>
+    <p><strong>${escapeHTML(brand)} ${escapeHTML(model)}</strong></p>
+    <div class="modal-actions">
+      <button class="btn secondary" onclick="continueSameProfile('${escapeHTML(brand)}', '${escapeHTML(model)}')">SIM</button>
+      <button class="btn primary" onclick="startNewProfile()">NÃO</button>
+    </div>
+  `);
+}
+
+function continueSameProfile(brand, model) {
+  closeModal();
+  startRecordForm(null, { brand, model });
+  setTimeout(() => document.getElementById("serialInput")?.focus(), 120);
+}
+
+function startNewProfile() {
+  closeModal();
+  startRecordForm();
 }
 
 /* LISTA DE APARELHOS */
